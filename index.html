@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Vánoční přání</title>
+<meta name="claude:search" content="Interaktivní vánoční přání v češtině. Návštěvník ozdobí stromeček ve sněžítku, strom se rozsvítí, rozbalí se dárek a vyletí z něj přání; sněžítkem jde zatřást. Minimalistický vzhled, krémové pozadí, tmavě zelená a vínová. Christmas card, snow globe, e-card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellota+Text:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f7f3ea;--ink:#24413a;--wine:#8c2f3f;--gold:#d3a64a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.4 "Bellota Text","Trebuchet MS",sans-serif;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;align-items:center;padding:14px 12px 12px}
+#hint{margin:0;font-size:22px;line-height:1.2;min-height:28px;text-align:center}
+#scene{flex:1;min-height:0;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+nav{display:flex;gap:8px;justify-content:center;min-height:44px}
+button{white-space:nowrap;font:inherit;color:var(--ink);background:none;border:1.5px solid #24413a55;border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.orn{cursor:grab}.orn:focus,#gift:focus{outline:none}
+.orn:focus-visible .hit,#gift:focus-visible .hit{stroke:var(--wine);stroke-width:2;stroke-dasharray:4 4}
+.set{pointer-events:none}
+.thread{stroke:var(--ink);stroke-width:1;opacity:.5;transition:opacity .3s}
+#line,#threads{transition:opacity .5s}
+#glow,#lights{opacity:0;transition:opacity 1.2s}
+.lit #glow,.lit #lights{opacity:1}
+.lit #lights circle{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+#gift{visibility:hidden;cursor:pointer}
+.gift #gift{visibility:visible}
+.gift:not(.open) #box{animation:hop 1.8s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:none}70%{transform:translateY(-6px) rotate(-3deg)}80%{transform:translateY(0) rotate(2deg)}90%{transform:translateY(-3px)}}
+#bow,#lid{transition:transform .8s cubic-bezier(.3,.9,.4,1),opacity .8s}
+.open #bow{transform:translateY(-14px) scale(1.7,.2);opacity:0}
+.open #lid{transform:translate(34px,-26px) rotate(65deg);opacity:0;transition-delay:.35s}
+.open #gift{pointer-events:none}
+#card{visibility:hidden;pointer-events:none}
+.open #card{visibility:visible}
+#card text{font-size:23px;fill:var(--ink);text-anchor:middle}
+#globe{cursor:default}.done #globe{cursor:grab}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<p id="hint" aria-live="polite">Ozdob stromeček</p>
+<svg id="scene" viewBox="0 0 400 590" aria-label="Sněžítko se stromečkem">
+<defs>
+<clipPath id="ball"><circle cx="200" cy="200" r="165"/></clipPath>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9cec6"/><stop offset="1" stop-color="#e6ece2"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#ffe6a3" stop-opacity=".95"/><stop offset="1" stop-color="#ffe6a3" stop-opacity="0"/></radialGradient>
+<linearGradient id="wood" x2="1" y2="0"><stop stop-color="#a03c4c"/><stop offset="1" stop-color="#74232f"/></linearGradient>
+</defs>
+<ellipse cx="208" cy="424" rx="138" ry="9" fill="#24413a" opacity=".12"/>
+<g id="globe">
+  <path d="M104 350H296L316 408Q318 422 304 422H96Q82 422 84 408Z" fill="url(#wood)"/>
+  <path d="M91 389H309" stroke="#d3a64a" stroke-width="2.5"/>
+  <circle cx="200" cy="200" r="165" fill="url(#sky)"/>
+  <g clip-path="url(#ball)">
+    <path d="M20 292Q90 236 170 282T390 262V380H20Z" fill="#d6e1d8"/>
+    <g fill="#a9c0b5"><path d="M78 222L94 274H62Z"/><path d="M104 238L117 280H91Z"/><path d="M322 214L339 268H305Z"/><path d="M296 236L308 272H284Z"/></g>
+    <circle id="glow" cx="200" cy="205" r="165" fill="url(#warm)"/>
+    <path d="M20 330Q110 296 200 322T390 312V380H20Z" fill="#fdfdfa"/>
+    <ellipse cx="212" cy="334" rx="80" ry="8" fill="#c9d8d0"/>
+    <path d="M190 300H210V334Q200 338 190 334Z" fill="#6b4a38"/>
+    <path d="M200 175Q172 248 114 294Q200 320 286 294Q228 248 200 175Z" fill="#2f5b4d"/>
+    <path d="M200 175Q228 248 286 294Q243 307 200 307Z" fill="#24483d"/>
+    <path d="M200 114Q180 178 136 222Q200 243 264 222Q220 178 200 114Z" fill="#37685a"/>
+    <path d="M200 114Q220 178 264 222Q232 232 200 232Z" fill="#2a5346"/>
+    <path d="M200 72Q188 116 157 150Q200 166 243 150Q212 116 200 72Z" fill="#407465"/>
+    <path d="M200 72Q212 116 243 150Q221 158 200 158Z" fill="#315e51"/>
+    <g id="lights"></g>
+    <g id="placed"></g>
+    <g id="gift" role="button" tabindex="-1" aria-label="Rozbalit dárek" transform="translate(228 350) scale(1.2)">
+      <rect class="hit" x="-36" y="-66" width="72" height="72" rx="8" fill="transparent"/>
+      <ellipse cx="4" cy="0" rx="30" ry="4" fill="#c9d8d0"/>
+      <g id="box">
+        <path d="M-23 -32H23V0H-23Z" fill="#8c2f3f"/><path d="M8 -32H23V0H8Z" fill="#74232f"/><path d="M-4 -32H4V0H-4Z" fill="#e2bc68"/>
+        <g id="lid"><path d="M-26 -41H26V-31H-26Z" fill="#a03c4c"/><path d="M-4 -41H4V-31H-4Z" fill="#edcb7d"/></g>
+        <g id="bow" fill="none" stroke="#d3a64a" stroke-width="3.5" stroke-linejoin="round"><path d="M0 -41C-22 -40 -20 -60 0 -41C20 -60 22 -40 0 -41Z"/></g>
+      </g>
+    </g>
+    <g id="snow" fill="#fff" pointer-events="none"></g>
+  </g>
+  <g fill="none" stroke-linecap="round" pointer-events="none">
+    <circle cx="200" cy="200" r="165" stroke="#24413a" stroke-width="2"/>
+    <path d="M60 165A146 146 0 0 1 128 73" stroke="#fff" stroke-width="7" opacity=".8"/>
+    <path d="M56 192A146 146 0 0 0 57 211" stroke="#fff" stroke-width="7" opacity=".8"/>
+    <path d="M343 236A148 148 0 0 1 296 312" stroke="#fff" stroke-width="3" opacity=".6"/>
+  </g>
+</g>
+<path id="line" d="M12 452Q200 476 388 452" fill="none" stroke="#24413a" stroke-width="1.5"/>
+<g id="threads"></g>
+<g id="tray"></g>
+<g id="card">
+  <rect x="-172" y="-62" width="344" height="124" rx="6" fill="#24413a" opacity=".12" transform="translate(4 5)"/>
+  <rect x="-172" y="-62" width="344" height="124" rx="6" fill="#fffefa"/>
+  <rect x="-165" y="-55" width="330" height="110" rx="3" fill="none" stroke="#d3a64a" stroke-width="1.2"/>
+  <text><tspan x="0" y="-21">Ať jsou tvoje Vánoce klidné,</tspan> <tspan x="0" y="9">voňavé a plné lidí,</tspan> <tspan x="0" y="39">které máš rád/a.</tspan></text>
+</g>
+</svg>
+<nav>
+<button id="shake" hidden>Zatřást</button>
+<button id="again" hidden>Znovu</button>
+<button id="sound" aria-pressed="true">Zvuk: ano</button>
+</nav>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),svg=$('scene'),globe=$('globe'),
+ calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+let run=0,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+
+// zvuk
+let ac,soundOn=true;
+const wake=()=>{if(!soundOn)return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}};
+for(const e of['pointerup','click','keydown'])addEventListener(e,wake,true);
+function bell(f,delay=0,vol=.09){
+  if(!soundOn||!ac)return;
+  const t=ac.currentTime+delay+.02;
+  [[1,1,1.6],[2.76,.35,.7],[5.4,.12,.35]].forEach(([m,v,d])=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)});
+}
+const notes=[784,880,988,1175,1319,1568];
+
+// světýlka
+$('lights').innerHTML=[[180,138],[200,146],[221,138],[158,206],[179,217],[203,221],[228,215],[245,205],[140,279],[164,290],[190,296],[216,296],[241,289],[262,279],[190,112],[211,118],[188,180],[215,175],[172,250],[228,248]]
+ .map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#ffe08a" style="animation-delay:${-(i*.37)}s"/>`).join('');
+
+// ozdoby
+const cap='<path d="M-3 -15H3V-10H-3Z" fill="#d3a64a"/>';
+const art=[
+ ['Vínová koule',cap+'<circle r="11" fill="#a03c4c"/><path d="M4 -10.2A11 11 0 0 1 -6 9.2A13 13 0 0 0 4 -10.2Z" fill="#7c2735"/><circle cx="-4" cy="-4" r="2.4" fill="#e9b9bf"/>'],
+ ['Perníkové srdce','<path d="M0 12C-20 -2 -11 -17 0 -7C11 -17 20 -2 0 12Z" fill="#b57a45"/><path d="M0 7.500C-13 -2 -8 -11 0 -3.500C8 -11 13 -2 0 7.500Z" fill="none" stroke="#fffdf5" stroke-width="1.6" stroke-dasharray="2.500 2"/>'],
+ ['Zlatá koule',cap+'<circle r="11" fill="#dcb055"/><path d="M-10.700 -2.500Q0 3 10.700 -2.500V3Q0 8.500 -10.700 3Z" fill="#fff8e4"/><circle cx="-4" cy="-6" r="2" fill="#fff3cf"/>'],
+ ['Ledová kapka',cap+'<path d="M0 -11C9 -8 11 3 0 15C-11 3 -9 -8 0 -11Z" fill="#a9ccd0"/><path d="M0 -11C9 -8 11 3 0 15C4 4 4 -4 0 -11Z" fill="#7fa9b0"/>'],
+ ['Zvoneček',cap+'<circle cy="10" r="3" fill="#7c2735"/><path d="M0 -11C8 -11 7 2 12 8H-12C-7 2 -8 -11 0 -11Z" fill="#dcb055"/><path d="M0 -11C8 -11 7 2 12 8H4C4 0 4 -7 0 -11Z" fill="#bd8f38"/>'],
+ ['Hvězda','<path d="M0 -17L4.500 -6L16 -5L7 3L10 14L0 8L-10 14L-7 3L-16 -5L-4.500 -6Z" fill="#e6b94f"/><path d="M0 -17L4.500 -6L16 -5L7 3L10 14L0 8Z" fill="#c9973a"/>']];
+const slots=[[176,200],[224,186],[152,272],[202,268],[246,272],[200,70]],TS=1.45;
+const homeX=i=>42+i*63.2,homeY=498;
+$('threads').innerHTML=art.map((_,i)=>{const x=homeX(i),t=(x-12)/376;return `<path class="thread" d="M${x} ${452+48*t*(1-t)}V480"/>`}).join('');
+const place=o=>o.g.setAttribute('transform',`translate(${o.x} ${o.y}) scale(${o.s})`);
+const orns=art.map(([name,d],i)=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class','orn');g.setAttribute('role','button');g.setAttribute('aria-label',name+' – pověsit na stromeček');
+  g.innerHTML='<circle class="hit" r="21" fill="transparent"/>'+d;
+  const o={g,i,star:i===5};
+  g.addEventListener('pointerdown',e=>{if(o.busy)return;e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);const p=pt(e);o.drag={dx:o.x-p.x,dy:o.y-p.y,sx:p.x,sy:p.y,far:0}});
+  g.addEventListener('pointermove',e=>{const k=o.drag;if(!k)return;const p=pt(e);k.far=Math.max(k.far,Math.hypot(p.x-k.sx,p.y-k.sy));o.x=p.x+k.dx;o.y=p.y+k.dy;thread(i,0);place(o)});
+  g.addEventListener('pointerup',()=>{const k=o.drag;if(!k)return;o.drag=null;
+    if(k.far<8||Math.hypot(o.x-200,o.y-200)<175)hang(o);else home(o)});
+  g.addEventListener('pointercancel',()=>{if(o.drag){o.drag=null;home(o)}});
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hang(o)}});
+  return o});
+const thread=(i,v)=>{$('threads').children[i].style.opacity=v?'':0};
+function pt(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return p}
+function fly(o,x,y,s,done){
+  const me=run,a={x:o.x,y:o.y,s:o.s},ms=calm?0:Math.min(750,220+Math.hypot(x-a.x,y-a.y)*1.6),t0=performance.now();o.busy=true;
+  const step=t=>{if(me!==run)return;const k=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1,e=1-(1-k)**3;
+    o.x=a.x+(x-a.x)*e;o.y=a.y+(y-a.y)*e-Math.sin(k*Math.PI)*18;o.s=a.s+(s-a.s)*e;place(o);
+    if(k<1)requestAnimationFrame(step);else done()};
+  requestAnimationFrame(step)}
+const home=o=>fly(o,homeX(o.i),homeY,TS,()=>{o.busy=false;thread(o.i,1)});
+let taken,count;
+function hang(o){
+  if(o.busy)return;
+  let n=5;
+  if(!o.star){let best=1e9;for(let j=0;j<5;j++)if(!taken[j]){const d=Math.hypot(slots[j][0]-o.x,slots[j][1]-o.y);if(d<best){best=d;n=j}}}
+  taken[n]=true;thread(o.i,0);
+  fly(o,...slots[n],1,()=>{
+    o.g.classList.add('set');o.g.removeAttribute('tabindex');$('placed').append(o.g);
+    bell(notes[count++]);
+    if(count===6)light();else if(count===5&&!taken[5])$('hint').textContent='A teď hvězdu';
+  })}
+function light(){
+  app.classList.add('lit');$('hint').textContent='Svítí!';$('line').style.opacity=0;
+  [784,988,1175,1568].forEach((f,i)=>bell(f,.25+i*.13,.06));
+  later(()=>{app.classList.add('gift');$('gift').setAttribute('tabindex','0');$('hint').textContent='Rozbal dárek';bell(1319,0,.06)},1500)}
+const gift=$('gift');
+let cardAnim;
+function open(){
+  if(!app.classList.contains('gift')||app.classList.contains('open'))return;
+  app.classList.add('open');gift.setAttribute('tabindex','-1');$('hint').textContent='';
+  [988,1175,1319,1568,1976].forEach((f,i)=>bell(f,i*.12,.07));
+  const c=$('card'),end='translate(200px,512px) scale(1)';c.style.transform=end;
+  if(!calm)cardAnim=c.animate([
+    {transform:'translate(228px,318px) scale(.06)',opacity:0,offset:0},
+    {transform:'translate(228px,300px) scale(.12)',opacity:1,offset:.2,easing:'ease-out'},
+    {transform:'translate(205px,215px) scale(.42) rotate(-7deg)',opacity:1,offset:.55,easing:'ease-in-out'},
+    {transform:end,opacity:1,offset:1}],{duration:2400,delay:500,fill:'backwards'});
+  later(()=>{app.classList.add('done');$('hint').textContent='Zatřes sněžítkem';$('shake').hidden=$('again').hidden=false;shake()},calm?0:3000)}
+gift.addEventListener('click',open);
+gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+
+// sníh
+const flakes=Array.from({length:95},()=>({x:rnd(40,360),y:rnd(40,360),vx:0,vy:0,r:rnd(1.3,3.3),p:rnd(0,7)}));
+$('snow').innerHTML=flakes.map(f=>`<circle r="${f.r.toFixed(1)}" cx="${f.x.toFixed(1)}" cy="${f.y.toFixed(1)}"/>`).join('');
+const dots=[...$('snow').children];
+let gx=0,gy=0,gvx=0,gvy=0,hold=null,ticks=0;
+const kick=(x,y)=>{for(const f of flakes){f.vx+=x*rnd(.3,1.1)+rnd(-1,1)*Math.abs(x+y)*.4;f.vy+=y*rnd(.3,1.1)+rnd(-1,1)*Math.abs(x+y)*.4}};
+function shake(){
+  [1568,1760,2093].forEach((f,i)=>bell(f,i*.09,.04));
+  if(calm){flakes.forEach((f,i)=>{f.x=rnd(50,350);f.y=rnd(50,350);dots[i].setAttribute('cx',f.x);dots[i].setAttribute('cy',f.y)});return}
+  gvx+=13;for(const f of flakes){f.vx+=rnd(-9,9);f.vy+=rnd(-13,3)}}
+$('shake').addEventListener('click',shake);
+globe.addEventListener('pointerdown',e=>{if(gift.contains(e.target)||!app.classList.contains('done')||calm)return;const p=pt(e);hold={x:p.x-gx,y:p.y-gy,far:0};globe.setPointerCapture(e.pointerId)});
+globe.addEventListener('pointermove',e=>{if(!hold)return;const p=pt(e),lim=v=>Math.max(-26,Math.min(26,v)),nx=lim(p.x-hold.x),ny=lim(p.y-hold.y)*.5;
+  kick((gx-nx)*-.28,(gy-ny)*-.28);hold.far+=Math.abs(nx-gx);if(hold.far>60){hold.far=0;bell(rnd(1500,2200),0,.03)}gx=nx;gy=ny});
+for(const n of['pointerup','pointercancel'])globe.addEventListener(n,()=>{if(hold){hold=null;gvx=gvy=0}});
+let last=0;
+function tick(t){
+  requestAnimationFrame(tick);
+  const d=Math.min(2.5,(t-last)/16.7||1);last=t;ticks+=d;
+  if(!hold){gvx=(gvx-gx*.12*d)*.88**d;gvy=(gvy-gy*.12*d)*.88**d;gx+=gvx*d;gy+=gvy*d}
+  globe.setAttribute('transform',`translate(${gx.toFixed(2)} ${gy.toFixed(2)})`);
+  flakes.forEach((f,i)=>{
+    f.vx=f.vx*.965**d+Math.sin(ticks*.012+f.p)*.012*d;f.vy=f.vy*.965**d+(.012+f.r*.006)*d;
+    f.x+=f.vx*d;f.y+=f.vy*d;
+    let dx=f.x-200,dy=f.y-200;const q=Math.hypot(dx,dy);
+    if(q>161){
+      if(dy>60&&Math.hypot(f.vx,f.vy)<1.6){f.x=rnd(95,305);f.y=200-Math.sqrt(158**2-(f.x-200)**2);f.vx=f.vy=0}
+      else{const nx=dx/q,ny=dy/q,v=f.vx*nx+f.vy*ny;if(v>0){f.vx-=1.6*v*nx;f.vy-=1.6*v*ny}f.x=200+nx*160;f.y=200+ny*160}}
+    dots[i].setAttribute('cx',f.x.toFixed(1));dots[i].setAttribute('cy',f.y.toFixed(1))})}
+if(!calm)requestAnimationFrame(tick);
+
+function reset(){
+  run++;timers.forEach(clearTimeout);timers=[];cardAnim?.cancel();
+  taken=[];count=0;app.className='';$('line').style.opacity='';$('hint').textContent='Ozdob stromeček';
+  $('shake').hidden=$('again').hidden=true;gift.setAttribute('tabindex','-1');
+  for(const o of orns){o.busy=false;o.drag=null;o.x=homeX(o.i);o.y=homeY;o.s=TS;o.g.classList.remove('set');o.g.setAttribute('tabindex','0');$('tray').append(o.g);place(o);thread(o.i,1)}}
+$('again').addEventListener('click',reset);
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'Zvuk: ano':'Zvuk: ne';$('sound').setAttribute('aria-pressed',soundOn);if(soundOn){wake();bell(1175)}});
+reset();
+}
+</script>
+</body>
+</html>
